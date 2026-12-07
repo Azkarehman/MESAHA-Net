@@ -181,9 +181,9 @@ def build_multi_input_unet(input_shape=(256, 256, 1), num_classes=1):
 
     # --- HA-Generator Path ---
     g1 = hagen_block(input_cad, 64, name='hagen1')
-    g2 = hagen_block(g1, 128, name='hagen2')
-    g3 = hagen_block(g2, 256, name='hagen3')
-    g4 = hagen_block(g3, 512, name='hagen4')
+    g2 = hagen_block(MaxPooling2D(pool_size=(2, 2), name='hagen1_pool')(g1), 128, name='hagen2')
+    g3 = hagen_block(MaxPooling2D(pool_size=(2, 2), name='hagen2_pool')(g2), 256, name='hagen3')
+    g4 = hagen_block(MaxPooling2D(pool_size=(2, 2), name='hagen3_pool')(g3), 512, name='hagen4')
 
 
     # --- DECODER ---
