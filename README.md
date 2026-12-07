@@ -40,10 +40,6 @@ Accurate lung nodule segmentation in CT is essential for early lung cancer diagn
 
 Features from the three encoders are fused through skip connections. Attention gates in the decoder, guided by the CAD/ROI input, highlight the nodule region and suppress background before the final sigmoid mask.
 
-<p align="center">
-  <img src="fig/img.png" alt="Qualitative results" width="760"/>
-</p>
-
 ---
 
 ## 📊 Results
